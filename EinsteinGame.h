@@ -7,9 +7,11 @@
 class Game
 {
 public:
+    enum class AssignmentStatus{NotSubmitted, Valid, Invalid};
     Game();
     
     void startGame();
+    bool setPieceNumbers(Piece::Color color, const int numbers[]);
 
     Piece::Color getCurrentPlayer() const;
 
@@ -30,11 +32,18 @@ private:
     
     Piece::Color currentPlayer = Piece::Color::Red;
     
+    AssignmentStatus redAssignment = AssignmentStatus::NotSubmitted;
+    AssignmentStatus blueAssignment = AssignmentStatus::NotSubmitted;
+    
+    void checkSetupResult();
+    bool setupComplete = false;
+
     bool hasDiceRolled = false;
     int diceResult = 0;
 
     void switchPlayer();
     
+    void checkVictory();
     bool gameOver = false;
     Piece::Color winner = Piece::Color::Red;
 };

@@ -28,6 +28,7 @@ public:
 
     void kill();
     bool isKilled() const;
+    void revive();
 
 private: 
     Color color;

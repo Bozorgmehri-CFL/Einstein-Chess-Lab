@@ -47,7 +47,7 @@ void Board::initialize() {
     return;
 }
 
-Piece* Board::getPieceAt(int piecerow, int piececol) const {
+const Piece* Board::getPieceAt(int piecerow, int piececol) const {
     if (piecerow < 0 || piecerow > 4 || piececol < 0 || piececol > 4) return nullptr;
     return squares[piecerow][piececol];
 }
@@ -91,7 +91,18 @@ bool Board::movePiece(int startrow, int startcol, int destinrow, int destincol) 
     return true;
 }
 
-Piece* Board::getPieceByNumber(Piece::Color color, int number) const {
+Piece* Board::getPieceByNumber(Piece::Color color, int number) {
+    if (color != Piece::Color::Red && color != Piece::Color::Blue) return nullptr;
+
+    for (int i = 0; i < 12; i++) {
+        if (pieces[i].getColor() == color && pieces[i].getNumber() == number && !pieces[i].isKilled()) {
+            return &pieces[i];
+        }
+    }
+    return nullptr;
+}
+
+const Piece* Board::getPieceByNumber(Piece::Color color, int number) const {
     if (color != Piece::Color::Red && color != Piece::Color::Blue) return nullptr;
 
     for (int i = 0; i < 12; i++) {

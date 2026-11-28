@@ -17,6 +17,8 @@ public:
     bool movePiece(int startrow, int startcol, int destinrow, int destincol);
 
     Piece* getPieceByNumber(Piece::Color color, int number);
+
+    const Piece* getPieceByNumber(Piece::Color color, int number) const;
     
     bool assignNumbers(Piece::Color color, const int numbers[]);
 
