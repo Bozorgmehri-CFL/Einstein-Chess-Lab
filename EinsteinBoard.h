@@ -12,12 +12,15 @@ public:
 
     void initialize();
 
-    Piece* getPieceAt(int piecerow, int piececol) const;
+    const Piece *getPiece(int index) const;
+    
+    Piece* getPieceAt(int piecerow, int piececol);
+    const Piece* getPieceAt(int piecerow, int piececol) const;
 
+    bool isValidMove(int startrow, int startcol, int destinrow, int destincol) const;
     bool movePiece(int startrow, int startcol, int destinrow, int destincol);
 
     Piece* getPieceByNumber(Piece::Color color, int number);
-
     const Piece* getPieceByNumber(Piece::Color color, int number) const;
     
     bool assignNumbers(Piece::Color color, const int numbers[]);

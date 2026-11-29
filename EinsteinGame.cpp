@@ -105,33 +105,43 @@ void Game::getEligiblePieceNumbers(Piece::Color color, int dice, int eligibleNum
     }
 }
 
-bool Game::makeMove(int startrow, int startcol, int destinrow, int destincol) {
-    if(!setupComplete) return false;
-    if(isGameOver()) return false;
-    if(!hasRolledDice()) return false;
+bool Game::isLegalMove(int startrow, int startcol, int destinrow, int destincol) const
+{
+    if (!setupComplete || isGameOver() || !hasRolledDice()) return false;
 
-    Piece* movingPiece = board.getPieceAt(startrow, startcol);
+    const Piece* movingPiece = board.getPieceAt(startrow, startcol);
+
     if (movingPiece == nullptr || movingPiece->getColor() != currentPlayer) return false;
 
     int eligibleNumbers[2];
     int count = 0;
+
     getEligiblePieceNumbers(currentPlayer, diceResult, eligibleNumbers, count);
-    if (count == 0) return false;
-    bool iseligible = false;
+
+    bool isEligible = false;
+
     for (int i = 0; i < count; ++i) {
         if (movingPiece->getNumber() == eligibleNumbers[i]) {
-            iseligible = true;
+            isEligible = true;
             break;
         }
     }
 
-    if (!iseligible) return false;
+    if (!isEligible) return false;
+
+    return board.isValidMove(startrow, startcol, destinrow, destincol);
+}
+
+bool Game::makeMove(int startrow, int startcol, int destinrow, int destincol)
+{
+    if (!isLegalMove(startrow, startcol, destinrow, destincol)) return false;
+
     if (!board.movePiece(startrow, startcol, destinrow, destincol)) return false;
 
     checkVictory();
-    if (!isGameOver()) {
-        switchPlayer();
-    }
+
+    if (!isGameOver()) switchPlayer();
+
     return true;
 }
 

@@ -47,37 +47,51 @@ void Board::initialize() {
     return;
 }
 
+const Piece *Board::getPiece(int index) const {
+    if (index < 0 || index >= 12) return nullptr;
+    return &pieces[index];
+}
+
+Piece* Board::getPieceAt(int piecerow, int piececol) {
+    if (piecerow < 0 || piecerow > 4 || piececol < 0 || piececol > 4) return nullptr;
+    return squares[piecerow][piececol];
+}
+
 const Piece* Board::getPieceAt(int piecerow, int piececol) const {
     if (piecerow < 0 || piecerow > 4 || piececol < 0 || piececol > 4) return nullptr;
     return squares[piecerow][piececol];
 }
 
+bool Board::isValidMove(int startrow, int startcol, int destinrow, int destincol) const
+{
+    if (startrow < 0 || startrow > 4 || startcol < 0 || startcol > 4) return false;
+
+    if (destinrow < 0 || destinrow > 4 || destincol < 0 || destincol > 4) return false;
+
+    const Piece* movingPiece = getPieceAt(startrow, startcol);
+
+    if (movingPiece == nullptr || movingPiece->isKilled()) return false;
+
+    int rowDiff = destinrow - startrow;
+    int colDiff = destincol - startcol;
+
+    if (movingPiece->getColor() == Piece::Color::Red) {
+        return (rowDiff == 1 && colDiff == 1) || (rowDiff == 0 && colDiff == 1) || (rowDiff == 1 && colDiff == 0);
+    }
+
+    if (movingPiece->getColor() == Piece::Color::Blue) {
+        return (rowDiff == -1 && colDiff == -1) || (rowDiff == 0 && colDiff == -1) || (rowDiff == -1 && colDiff == 0);
+    }
+
+    return false;
+}
+
 bool Board::movePiece(int startrow, int startcol, int destinrow, int destincol) {
 
-    if (startrow < 0 || startrow > 4 || startcol < 0 || startcol > 4) return false;
-    if (destinrow < 0 || destinrow > 4 || destincol < 0 || destincol > 4) return false;
-    
-    if (getPieceAt(startrow, startcol) == nullptr) return false;
+    if (!isValidMove(startrow, startcol, destinrow, destincol)) return false;
 
     Piece* movingPiece = squares[startrow][startcol];
 
-    if (movingPiece->isKilled() == true) return false;
-    
-    if (movingPiece->getColor() == Piece::Color::Red) {
-        bool isRedMoveValid = false;
-        if (destinrow - startrow == 1 && destincol - startcol == 1) isRedMoveValid = true;
-        if (destinrow - startrow == 0 && destincol - startcol == 1) isRedMoveValid = true;
-        if (destinrow - startrow == 1 && destincol - startcol == 0) isRedMoveValid = true;
-        if (!isRedMoveValid) return false;
-    }
-    if (movingPiece->getColor() == Piece::Color::Blue) {
-        bool isBlueMoveValid = false;
-        if (destinrow - startrow == -1 && destincol - startcol == -1) isBlueMoveValid = true;
-        if (destinrow - startrow == 0 && destincol - startcol == -1) isBlueMoveValid = true;
-        if (destinrow - startrow == -1 && destincol - startcol == 0) isBlueMoveValid = true;
-        if (!isBlueMoveValid) return false;
-    }
-    
     if (getPieceAt(destinrow, destincol) != nullptr) {
         if(!capturePiece(destinrow, destincol)) return false;
     }

@@ -20,6 +20,7 @@ public:
     int getDiceResult() const;
     
     void getEligiblePieceNumbers(Piece::Color color, int dice, int eligibleNumbers[], int& count) const;
+    bool isLegalMove(int startrow, int startcol, int destinrow, int destincol) const;
     bool makeMove(int startrow, int startcol, int destinrow, int destincol);
 
     bool isGameOver() const;
